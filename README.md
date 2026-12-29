@@ -10,6 +10,7 @@ I’ve worked on both hardware and software projects involving mechanical develo
 - C
 - C++
 - C#
+- Python
 
 I’m interested in automation, embedded systems, and technology-driven problem solving.
 
