@@ -1,36 +1,10 @@
-<a href="https://davidr935.github.io">
-  <img src="banner.gif" width="100%" alt="David Rangel. I build things where mechanics, electronics and software come together. Enter the city.">
-</a>
-
+<!-- Generado por herramientas/tablero.py. Lo que se cambie aquí a mano se pierde al regenerarlo. -->
 <p align="center">
-  <a href="https://davidr935.github.io/#projects"><img src="signs/projects.png" width="24%" alt="PROJECTS"></a>
-  <a href="https://davidr935.github.io/#about"><img src="signs/about.png" width="24%" alt="ABOUT"></a>
-  <a href="https://davidr935.github.io/#music"><img src="signs/music.png" width="24%" alt="MUSIC"></a>
-  <a href="https://davidr935.github.io/#contact"><img src="signs/contact.png" width="24%" alt="CONTACT"></a>
+  <a href="https://davidr935.github.io"><img src="tablero/portada.jpg" width="836" alt="David Rangel, @DavidR935. I build things where mechanics, electronics and software come together."></a>
+  <a href="https://davidr935.github.io"><img src="tablero/contribuciones.png" width="416" alt="43 contributions in the last year. 27 of them on December 29."></a>
+  <a href="https://github.com/DavidR935?tab=repositories"><img src="tablero/lenguajes.png" width="416" alt="Code in public repositories: Python 55%, CSS 16%, HTML 15%, JavaScript 14%. Public GitHub data, snapshot 2026-12-30 UTC."></a>
+  <a href="https://github.com/DavidR935?tab=repositories"><img src="tablero/repositorios.png" width="416" alt="5 public repositories: DavidR935, DavidR935.github.io, Zero_to_Driver, track-inspector-app, lol-player-app."></a>
+  <a href="https://davidr935.github.io/#projects"><img src="tablero/proyectos.png" width="416" alt="4 projects in the city: Zero to Driver (NumPy), Track Inspector (Flask), LoL Player Card (Flask), Victor Module Robot (no signal yet)."></a>
+  <a href="https://www.linkedin.com/in/david-rangel-acs/"><img src="tablero/linkedin.png" width="416" alt="LinkedIn"></a>
+  <a href="https://davidr935.github.io"><img src="tablero/ciudad.png" width="416" alt="The city: my projects, as signs in a neon city."></a>
 </p>
-
-## HEY THERE
-
-I'm David, a Mechatronics Engineering student at Tecnológico de Monterrey.
-
-I enjoy building projects where mechanics, electronics, and software come together. I've worked on both hardware and software projects involving mechanical development, embedded systems, Arduino, ESP32, and programming.
-
-**[ENTER THE CITY](https://davidr935.github.io)**: my projects, as signs in a neon city.
-
-## PROJECTS
-
-- **[ZERO TO DRIVER](https://github.com/DavidR935/Zero_to_Driver)**: a car learns to drive with 14 numbers. Neuroevolution in plain NumPy.
-- **[TRACK INSPECTOR](https://github.com/DavidR935/track-inspector-app)**: paste a Spotify link and get the BPM, key and Camelot code of a track.
-- **[LOL PLAYER CARD](https://github.com/DavidR935/lol-player-app)**: a League of Legends player card built on the Riot API.
-
-## MAIN LANGUAGES
-
-C, C++, C# and Python.
-
-I'm interested in automation, embedded systems, and technology-driven problem solving.
-
-Feel free to connect with me on [LinkedIn](https://www.linkedin.com/in/david-rangel-acs/).
-
-## OFF THE CLOCK
-
-Gym, anime, DJing, and music production.
