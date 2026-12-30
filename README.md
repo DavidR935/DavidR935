@@ -2,6 +2,13 @@
   <img src="banner.gif" width="100%" alt="David Rangel. I build things where mechanics, electronics and software come together. Enter the city.">
 </a>
 
+<p align="center">
+  <a href="https://davidr935.github.io/#projects"><img src="signs/projects.png" width="24%" alt="PROJECTS"></a>
+  <a href="https://davidr935.github.io/#about"><img src="signs/about.png" width="24%" alt="ABOUT"></a>
+  <a href="https://davidr935.github.io/#music"><img src="signs/music.png" width="24%" alt="MUSIC"></a>
+  <a href="https://davidr935.github.io/#contact"><img src="signs/contact.png" width="24%" alt="CONTACT"></a>
+</p>
+
 ## HEY THERE
 
 I'm David, a Mechatronics Engineering student at Tecnológico de Monterrey.
