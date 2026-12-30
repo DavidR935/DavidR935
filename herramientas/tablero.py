@@ -2,13 +2,19 @@
 
 Tres pasos; cada uno se puede correr solo, desde la raíz del repositorio:
 
-  py -X utf8 herramientas/tablero.py datos     lee GitHub sin sesión y guarda tablero/datos.json
+  py -X utf8 herramientas/tablero.py datos     lee lo público de GitHub y guarda tablero/datos.json
   py -X utf8 herramientas/tablero.py paneles   dibuja tablero/*.png con lo que diga datos.json
   py -X utf8 herramientas/tablero.py readme    escribe README.md con los textos alternativos al día
 
 Sin argumento hace los tres, en ese orden.
 
-Los números son una foto del momento en que se corre «datos»: no se actualizan solos.
+Los números son una foto del momento en que se corre «datos». En GitHub los pone al día el flujo
+.github/workflows/tablero.yml: corre los tres pasos cada 6 horas, al cambiar herramientas/ y con
+el botón «Run workflow», y sube el resultado solo si algo cambió. Por eso basta editar este archivo
+(la frase, los proyectos) y subirlo: las imágenes se rehacen allá.
+«datos» no toca el archivo si lo público no cambió: el total, los días con contribuciones, los
+lenguajes y los repositorios. La hora de lectura y el corrimiento diario del calendario no cuentan,
+así que en días sin actividad el calendario se queda en la última foto.
 Fechas y días van en UTC, que es como los muestra GitHub a quien entra sin sesión.
 La portada usa una vista de la ciudad del sitio (herramientas/fondos/ciudad.jpg); si cambia la
 ciudad, se saca otra vista y se reemplaza ese archivo.
@@ -17,9 +23,12 @@ Necesita Pillow (py -m pip install pillow). La fuente es Chakra Petch (herramien
 import datetime
 import html
 import json
+import os
 import pathlib
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -168,19 +177,48 @@ class Panel:
 
 # --- 1. Datos -------------------------------------------------------------------
 def pedir(url, como_json=True):
-    pet = urllib.request.Request(url, headers={
+    cabeceras = {
         "User-Agent": "tablero-perfil",
         "Accept": "application/vnd.github+json" if como_json else "text/html",
-    })
-    with urllib.request.urlopen(pet, timeout=30) as r:
-        cuerpo = r.read().decode("utf-8")
+    }
+    # En GitHub Actions la API rechaza a quien llega sin identificarse; ahí el flujo presta un token.
+    # Solo va a la API: la página de contribuciones se lee sin sesión, como la ve cualquiera.
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        cabeceras["Authorization"] = f"Bearer {token}"
+    for intento in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=cabeceras), timeout=30) as r:
+                cuerpo = r.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as e:
+            if intento == 2 or (e.code < 500 and e.code != 429):
+                raise
+        except urllib.error.URLError:
+            if intento == 2:
+                raise
+        time.sleep(5 * (intento + 1))  # un tropiezo de la red no debe tumbar la corrida
     return json.loads(cuerpo) if como_json else cuerpo
 
 
+def lo_que_cuenta(datos):
+    """Lo que hace distinta a una lectura: todo menos la hora en que se leyó y la ventana del
+    calendario, que se mueven solas cada día."""
+    return datos["contribuciones"]["total"], datos["contribuciones"]["dias"], datos["lenguajes"], datos["repos"]
+
+
 def leer_datos():
-    """Lee lo público de GitHub, sin sesión ni token, y lo deja en tablero/datos.json."""
+    """Lee lo público de GitHub y lo deja en tablero/datos.json. Si nada de lo que cuenta cambió
+    desde la lectura guardada, el archivo se queda como está."""
     repos = [r for r in pedir(f"https://api.github.com/users/{USUARIO}/repos?per_page=100&type=owner")
              if not r["private"]]
+    for r in repos:
+        if r["name"] == USUARIO:
+            # A este repositorio también empuja el flujo que mantiene el tablero. Su fecha es la
+            # del último commit de David, para que el tablero no cuente sus propias subidas.
+            suyos = pedir(f"https://api.github.com/repos/{USUARIO}/{USUARIO}/commits?author={USUARIO}&per_page=1")
+            if suyos:
+                r["pushed_at"] = suyos[0]["commit"]["author"]["date"]
     repos.sort(key=lambda r: r["pushed_at"], reverse=True)
     lenguajes = {}
     for r in repos:
@@ -203,6 +241,7 @@ def leer_datos():
     titulo = re.search(r"([\d,]+)\s+contributions?\s+in the last year", pagina)
     assert fechas and titulo, "GitHub cambió la página de contribuciones: no encontré el calendario"
     total = int(titulo.group(1).replace(",", ""))
+    assert dias or not total, "GitHub cambió la página de contribuciones: no encontré los días"
     if sum(dias.values()) != total:
         print(f"  aviso: los días suman {sum(dias.values())} y GitHub dice {total}; se usa {total}")
 
@@ -214,6 +253,9 @@ def leer_datos():
         "lenguajes": dict(sorted(lenguajes.items(), key=lambda par: -par[1])),
         "repos": [{"nombre": r["name"], "empuje": r["pushed_at"][:10]} for r in repos],
     }
+    if DATOS.exists() and lo_que_cuenta(cargar()) == lo_que_cuenta(datos):
+        print(f"  sin cambios desde la lectura del {cargar()['leido']}: {DATOS.relative_to(RAIZ).as_posix()} queda igual")
+        return
     SALIDA.mkdir(exist_ok=True)
     with open(DATOS, "w", encoding="utf-8", newline="") as f:
         f.write(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
