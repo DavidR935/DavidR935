@@ -29,7 +29,7 @@ USUARIO = "DavidR935"
 NOMBRE = "DAVID RANGEL"
 SITIO = "https://davidr935.github.io"
 LINKEDIN = "https://www.linkedin.com/in/david-rangel-acs/"
-FRASE = "I build things where mechanics, electronics and software come together."
+FRASE = "Mechatronics student. AI, machine learning and embedded systems."
 # Con tablero, las cifras van en los paneles y la portada no las repite.
 # False deja el README solo con la portada (que entonces sí lleva las cifras) y los dos enlaces.
 CON_TABLERO = True
